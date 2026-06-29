@@ -1,27 +1,27 @@
-# P2 Agents Radar Stack
+# Radar-RAG
 
-Monorepo for:
+基于 `agents-radar` 搭建的 Radar + RAG + Chat API + MCP 单仓项目。
 
-- `agents-radar` ingestion in `apps/radar`
-- local digest indexing in `packages/indexer`
-- RAG retrieval and answer generation in `packages/retrieval` and `packages/rag`
-- chat API in `apps/api`
-- MCP server in `apps/mcp`
+## 项目结构
 
-Runtime data lives under `data/`.
+- `apps/radar`: `agents-radar` 采集与日报生成
+- `packages/indexer`: Markdown 日报解析、切块、增量索引
+- `packages/retrieval`: PostgreSQL 全文检索 + `pgvector` 混合检索
+- `packages/rag`: 问答生成、引用整理、会话持久化
+- `apps/api`: 内网聊天 / 检索 API
+- `apps/mcp`: 提供给 OpenClaw / Hermes 的 MCP 服务
+- `ops/systemd`: systemd service / timer 模板
+- `scripts`: 初始化和客户端接入示例配置
 
-## Layout
+## 运行数据
 
-- `apps/radar`: upstream `agents-radar`, wrapped for server-side scheduling
-- `packages/indexer`: digest parsing, chunking, schema init, incremental indexing
-- `packages/retrieval`: hybrid search on Postgres + pgvector
-- `packages/rag`: LangGraph answer flow and conversation persistence
-- `apps/api`: internal chat/search API
-- `apps/mcp`: MCP server for OpenClaw/Hermes
-- `ops/systemd`: service and timer templates
-- `scripts`: bootstrap and client config snippets
+运行期数据统一落在 `data/` 下，例如：
 
-## Runtime Commands
+- `data/digests/`
+- `data/logs/`
+- `data/backups/`
+
+## 常用命令
 
 ```bash
 pnpm install
@@ -32,29 +32,8 @@ pnpm api
 pnpm mcp
 ```
 
-## Current Server Validation
+## 当前目标
 
-Validated on server `100.93.219.11` with existing `Node v24.14.0`:
+本项目用于打通以下链路：
 
-- `pnpm install`: passes
-- `pnpm typecheck`: passes
-- `pnpm bootstrap:radar`: passes and migrates `apps/radar/digests` to `data/digests`
-- `pnpm radar:daily`: fails fast when `GITHUB_TOKEN` is missing
-- `pnpm index`, `pnpm api`, `pnpm mcp`: fail fast when Postgres is not listening on `127.0.0.1:5432`
-
-## Remaining Server Prerequisites
-
-The code is in place, but two runtime dependencies still need to be provided on the server:
-
-1. A reachable Postgres instance with `pgvector`
-2. Real values in `.env` for:
-   - `GITHUB_TOKEN`
-   - `PRODUCTHUNT_TOKEN`
-   - `LLM_API_KEY`
-   - `EMBEDDING_API_KEY`
-   - `API_KEY`
-
-## OpenClaw / Hermes
-
-- OpenClaw example config: `scripts/openclaw-mcp.json`
-- Hermes example config: `scripts/hermes-mcp.yaml`
+`agents-radar -> 本地索引 -> RAG -> 聊天 API -> MCP -> OpenClaw / Hermes`
