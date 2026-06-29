@@ -1,0 +1,12 @@
+[Unit]
+Description=P2 Agents Radar Indexer
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/fu/Desktop/dev-repo/P2
+EnvironmentFile=/home/fu/Desktop/dev-repo/P2/.env
+ExecStart=/bin/bash -lc 'source ~/.nvm/nvm.sh && corepack enable && pnpm --filter @p2/indexer run index'
+
+[Install]
+WantedBy=multi-user.target

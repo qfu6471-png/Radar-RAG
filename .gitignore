@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.local
+.DS_Store
+dist
+coverage
+data/digests
+data/logs
+data/backups
+apps/radar/digests
+apps/radar/manifest.json
+apps/radar/feed.xml

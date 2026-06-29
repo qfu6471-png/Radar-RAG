@@ -1,0 +1,4 @@
+mcp_servers:
+  p2-agents-radar:
+    transport: streamable_http
+    url: http://100.93.219.11:8787/mcp

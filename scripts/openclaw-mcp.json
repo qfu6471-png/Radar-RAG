@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "p2-agents-radar": {
+      "type": "streamable-http",
+      "url": "http://100.93.219.11:8787/mcp"
+    }
+  }
+}

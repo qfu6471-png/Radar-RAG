@@ -1,0 +1,18 @@
+[Unit]
+Description=P2 Agents Radar MCP
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=fu
+Group=fu
+WorkingDirectory=/home/fu/Desktop/dev-repo/P2
+EnvironmentFile=/home/fu/Desktop/dev-repo/P2/.env
+Environment=HOME=/home/fu
+Environment=PATH=/home/fu/.nvm/versions/node/v24.14.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/bin/bash -c 'pnpm mcp'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

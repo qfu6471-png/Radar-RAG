@@ -1,0 +1,9 @@
+[Unit]
+Description=Run P2 Agents Radar daily at 09:00 Asia/Shanghai
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 Asia/Shanghai
+Persistent=true
+
+[Install]
+WantedBy=timers.target

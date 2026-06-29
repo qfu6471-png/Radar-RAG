@@ -1,0 +1,33 @@
+{
+  "name": "p2-agents-radar-stack",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "bootstrap:radar": "tsx scripts/bootstrap-radar-fs.ts",
+    "db:start": "tsx scripts/start-pglite.ts",
+    "radar:daily": "tsx scripts/run-radar-task.ts start",
+    "radar:weekly": "tsx scripts/run-radar-task.ts weekly",
+    "radar:monthly": "tsx scripts/run-radar-task.ts monthly",
+    "index": "pnpm --filter @p2/indexer run index",
+    "index:stats": "pnpm --filter @p2/indexer run admin -- stats",
+    "index:prune-before": "pnpm --filter @p2/indexer run admin -- prune-before",
+    "index:rebuild": "pnpm --filter @p2/indexer run admin -- rebuild-from-start",
+    "api": "pnpm --filter @p2/api run start",
+    "mcp": "pnpm mcp:http",
+    "mcp:http": "pnpm --filter @p2/mcp run start:http",
+    "mcp:stdio": "pnpm --filter @p2/mcp run start:stdio",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test --if-present"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.2",
+    "@electric-sql/pglite-pgvector": "^0.0.3",
+    "@electric-sql/pglite-socket": "^0.2.2",
+    "@types/node": "^24.0.1",
+    "dotenv": "^17.2.0",
+    "execa": "^9.6.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3"
+  }
+}

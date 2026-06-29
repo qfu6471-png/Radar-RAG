@@ -1,0 +1,16 @@
+{
+  "name": "@p2/mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/http.ts",
+    "start:http": "tsx src/http.ts",
+    "start:stdio": "tsx src/stdio.ts",
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.13.2",
+    "@p2/shared": "workspace:*",
+    "zod": "^3.25.76"
+  }
+}

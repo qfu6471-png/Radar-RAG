@@ -1,0 +1,13 @@
+{
+  "name": "@p2/shared",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.0",
+    "zod": "^3.25.76"
+  }
+}
